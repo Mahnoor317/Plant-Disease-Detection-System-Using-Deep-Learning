@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Disease Detection</title>
+    <link rel="stylesheet" href="../static/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet"/>
+  
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNavbar">
+        <div class="container-fluid">
+         
+          <a class="navbar-brand" href="#">
+             🌿 Plant<span>Care</span> AI
+          </a>
+           <div class="badge-accuracy">🤖 EfficientNetB4 Model &nbsp;|&nbsp; 93% Accuracy</div>
+          
+               
+        </div>
+      </nav>
+      <div id="carouselExampleSlidesOnly" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner " >
+            <div class="carousel-item active">
+              <div class="carousel-text-wrapper">
+                <h1 class="carousel-text-title">Plant Disease Detection</h1>
+                <div class="form-box">
+                  <form action="/upload/" method = "POST" enctype="multipart/form-data">
+                    <h1>Upload Image</h1>
+                    <div class="input-box d-flex">
+                      <input type="file"  accept="image/png, image/jpg"  name="img" required>
+                    </div>
+                    <div class="input-box d-flex">
+                      <button type="submit" class="btn btn-success m-auto">Upload</button>
+                    </div>
+                  </form>
+                  {% if result %}
+                  <div class="result-container">
+                    <div class="result-box">
+                      <div class="result-img-container">
+                        
+                        <img src="{{imagepath}}" alt="uploaded image" class="result-image">
+                      </div>
+                      <div class="result-text">
+<button onclick="printResult()"class="download-btn mt-3">
+   ⬇ Download PDF Report
+</button>
+                        <h3>                   
+                          {{prediction['name']}}
+                        </h3>
+                        <p>
+   <strong>Confidence:</strong> {{confidence}}%
+</p>
+                        <p>
+                          <strong>Cause:</strong> {{prediction['cause']}}
+                        </p>
+                        <p>
+                          <strong>Cure:</strong> {{prediction['cure']}}
+                        </p>
+
+                      </div>
+                    </div>
+                  </div>
+                 {% endif %} 
+                
+                </div>
+              
+              </div>
+              
+            </div>
+           
+        </div>
+       
+        </div>
+      </div>
+      <!--FOOTER-->
+   <footer>
+    <p class="mb-0">Plant<span>Care</span> &copy; AI 2026 &nbsp;• &nbsp; <span>FYP</span> Project &nbsp; • &nbsp; EfficientNetB4 + <span>PlantVillage</span> Dataset • Design by<span> Mahnoor Fatima</span></p>
+  </footer>
+      <script src="../static/js/bootstrap.bundle.min.js"></script>
+<script>
+function printResult() {
+
+    var printContents = document.querySelector('.result-container').innerHTML;
+
+    var originalContents = document.body.innerHTML;
+
+    document.body.innerHTML = printContents;
+
+    window.print();
+
+    document.body.innerHTML = originalContents;
+
+    location.reload();
+}
+</script>
+</body>
+</html> 
+
