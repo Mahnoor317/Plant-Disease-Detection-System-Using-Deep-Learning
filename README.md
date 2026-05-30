@@ -93,10 +93,10 @@ Plant-Disease-Detection/
 
 - Model: EfficientNetB4  
 - Input Size: 160 × 160 images  
-- Output Classes: 38 plant disease categories  
+- Output Classes: 39 plant disease categories  
 - Dataset: PlantVillage Dataset  
 - Activation Function: Softmax  
-- Accuracy: ~95%  
+- Accuracy: ~93%  
 Trained Model:
 The trained deep learning model and related project files can be accessed from the link below:
 
